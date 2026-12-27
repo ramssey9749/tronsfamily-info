@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="infopageicon.svg">
-    <title>Trons family info page</title>
+    <title>Tronsfamily info page</title>
     <style>
 
 body {
@@ -24,14 +24,13 @@ body {
     padding: 12px 24px;
     border-radius: 30px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-    //display: flex;
     display: none;
     align-items: center;
     gap: 15px;
     backdrop-filter: blur(4px);
 }
 
-/* Updated inner-content scaling rules */
+/* Inner-content returns to normal block behavior so standard <p> margins work exactly like before */
 .inner-content {
     transform-origin: top center;
     margin-top: 0px; 
@@ -40,7 +39,9 @@ body {
     width: fit-content;
 }
 
+.headerr { display: flex; gap: 102px; justify-content: center; }
 
+/* Vertically centers the text and icons in top nav tags */
 .main_tag,
 .links_tag,
 .info_tag,
@@ -51,29 +52,61 @@ body {
     color: black;
     width: 100px;
     height: 50px;
-    padding: 0px 0px;
-    text-align: top-right;
+    align-items: center; /* Keeps header text vertically centered */
 }
 
+.main_tag p,
+.links_tag p,
+.info_tag p,
+.apps_tag p {
+    margin: 0; /* Prevents paragraph margins from pushing header text out of alignment */
+}
 
+/* Centered collapsible container */
+.list_text_container {
+    color: yellow;
+    border: 1px solid yellow;
+    width: 500px; // was 240px;
+    padding: 10px;
+    margin: 10px auto 15px auto; /* Centers container horizontally and preserves spacing */
+    display: none;
+    white-space: pre-line;
+}
 
-.headerr {display: flex; gap: 102px; justify-content: center;}
+/* Centered buttons */
+.info-btn {
+    background: #006600;
+    color: white;
+    border: 1px solid yellow;
+    width: 240px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px auto; /* Centers the button horizontally */
+}
+
 .horizontal_layout {display: flex; gap: 6px;}
 .lt {color: #ffff00;}
 .pt {text-align: center; color: green;}
 .hb {width: 50px; height: 50px;}
 .motto {text-align: center; color: yellow;}
 .a_warning {text-align: center; color: red;}
-.main_text {text-align: center; color: yellow;}
+.main_text {text-align: center; color: yellow; white-space: pre-line;}
 .text_color {text-align: center; color: yellow;}
 
 
-    </style>
+
+.red_text {text-align: center; color: red;}
+.yellow_text {text-align: center; color: yellow;}
+
+</style>
 </head>
 <body>
 
 
-    <!-- 1. Centered UI Control Slider Layer -->
+    <!-- Centered UI Control Slider Layer -->
     <div class="controls">
         <label for="scaleSlider" style="color: #1e293b;"><strong>Viewport Zoom:</strong></label>
         <input type="range" id="scaleSlider" min="0.2" max="2.0" step="0.02" value="2.0">
@@ -113,78 +146,90 @@ body {
 <div class="text_color"><p>-------------------------------------------------------------------------------------------------------------------------------------------</p></div>
 
 <div class="pt"><p>-----------------------------------------------------------</p></div>
+<div class="pt"><p>helping/supporting me</p></div>
+<div class="main_text"><p id='s1t1'></p></div>
+
+<div class="info-btn" onclick="toggle_info_btn('stest1')">
+    <div class="text_color"><p>more</p></div>
+</div>
+
+<div class='list_text_container' id='stest1'>
+    <p id='s1ht1'>
+</div>
+
+
+<div class="pt"><p>-----------------------------------------------------------</p></div>
 <div class="pt"><p>about this whole website</p></div>
+<div class="main_text"><p id='s2t1'></p></div>
 
-<div class="main_text"><p>this website may go through style and ui changes in</p></div>
-<div class="main_text"><p>some pages some things may break but don't</p></div>
-<div class="main_text"><p>worrie the bugs are currently being looked at</p></div>
-<div class="main_text"><p>and hopefully found before the pages are updated</p></div>
-<div class="main_text"><p>publicly and there WILL NOT be any accounts required</p></div>
-<div class="main_text"><p>for this website to work and the only</p></div>
-<div class="main_text"><p>accounts you may need are for platforms</p></div>
-<div class="main_text"><p>outside of this website.</p></div>
+<div class="info-btn" onclick="toggle_info_btn('stest2')">
+    <div class="text_color"><p>more</p></div>
+</div>
 
-<div class="pt"><p>-----------------------------------------------------------</p></div>
-<div class="pt"><p>supporting/helping me</p></div>
+<div class='list_text_container' id='stest2'>
+    <p id='s2ht1'>
+</div>
 
-<div class="main_text"><p>if you whant to support me you can</p></div>
-<div class="main_text"><p>visit the links tab there are links to some platforms you can</p></div>
-<div class="main_text"><p>use to support me financially and if you can't there's other</p></div>
-<div class="main_text"><p>ways to support me indirectly and help/support my efforts</p></div>
-<div class="main_text"><p>the 1st way is to help clean up the environment and to</p></div>
-<div class="main_text"><p>prove to everyone you are helping by posting before and after</p></div>
-<div class="main_text"><p>photos or videos of the work you have done on different</p></div>
-<div class="main_text"><p>social media platforms.</p></div>
-
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
-
-<div class="main_text"><p>more information coming soon.</p></div>
 
 <div class="pt"><p>-----------------------------------------------------------</p></div>
-<div class="pt"><p>about the tronsfamily home/the home tab</p></div>
+<div class="pt"><p>about the tronsfamily main/the main tab</p></div>
+<div class="main_text"><p id='s3t1'></p></div>
+<div class="info-btn" onclick="toggle_info_btn('stest3')">
+    <div class="text_color"><p>more</p></div>
+</div>
 
-<div class="main_text"><p>this tab is for introductions and explaining</p></div>
-<div class="main_text"><p>what this website whants to accomplish.</p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
+<div class='list_text_container' id='stest3'>
+    <p id='s3ht1'>
+</div>
+
 
 <div class="pt"><p>-----------------------------------------------------------</p></div>
 <div class="pt"><p>about the tronsfamily links/the links tab</p></div>
-<div class="main_text"><p>this tab is for linking to other websites for multiple different reasons</p></div>
-<div class="main_text"><p>including but not limited to donations, supporting developers</p></div>
-<div class="main_text"><p>and different efforts and projects.</p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
+<div class="main_text"><p id='s4t1'></p></div>
+<div class="info-btn" onclick="toggle_info_btn('stest4')">
+    <div class="text_color"><p>more</p></div>
+</div>
+
+<div class='list_text_container' id='stest4'>
+    <p id='s4ht1'>
+</div>
+
 
 <div class="pt"><p>-----------------------------------------------------------</p></div>
 <div class="pt"><p>about the tronsfamily info/the info tab</p></div>
-<div class="main_text"><p>this tab provides info about different</p></div>
-<div class="main_text"><p>things related to this website.</p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
+<div class="main_text"><p id='s5t1'></p></div>
+<div class="info-btn" onclick="toggle_info_btn('stest5')">
+    <div class="text_color"><p>more</p></div>
+</div>
+
+<div class='list_text_container' id='stest5'>
+    <p id='s5ht1'>
+</div>
+
 
 <div class="pt"><p>-----------------------------------------------------------</p></div>
 <div class="pt"><p>about the tronsfamily apps/the apps tab</p></div>
-<div class="main_text"><p>this tab is for the various types of software</p></div>
-<div class="main_text"><p>that this website will offer.</p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
+<div class="main_text"><p id='s6t1'></p></div>
+<div class="info-btn" onclick="toggle_info_btn('stest6')">
+    <div class="text_color"><p>more</p></div>
+</div>
+
+<div class='list_text_container' id='stest6'>
+    <p id='s6ht1'>
+</div>
 
 
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
-<div class="main_text"><p></p></div>
+<div class="pt"><p>-----------------------------------------------------------</p></div>
+<div class="pt"><p>about the tronsfamily market/the market tab</p></div>
+<div class="main_text"><p id='s7t1'></p></div>
+<div class="info-btn" onclick="toggle_info_btn('stest7')">
+    <div class="text_color"><p>more</p></div>
+</div>
+
+<div class='list_text_container' id='stest7'>
+    <p id='s7ht1'>
+</div>
+
 
 <div class="pt"><p>-----------------------------------------------------------</p></div>
 
@@ -195,6 +240,143 @@ body {
 
 </div>
     <script>
+
+
+
+
+// define what the text elements say
+
+const s1t1 = "if you want to help/support me you can\n" +
+"visit the links tab, there are links to some platforms you can\n" +
+"use to support me financially and if you can't there's other\n" +
+"ways to support me indirectly and help/support my efforts\n";
+
+const s2t1 = "this website may go through style and ui changes and in\n" +
+"some pages some things may break but don't\n" +
+"worry the bugs will eventually be fixed \n" +
+"and hopefully before the pages are updated publicly\n" +
+"there WILL NOT be any accounts required\n" +
+"for this website to work and the only\n" +
+"accounts you may need are for platforms\n" +
+"outside of this website a few examples\n" +
+"are itch.io and github\n" +
+"please bear with me as I am the only developer to this\n" +
+"website currently and development will be slow";
+
+
+/*
+
+ +
+*/
+
+//
+const s3t1 = "this tab is for introductions and explaining\n" +
+"what this website whants to accomplish.\n";
+
+const s4t1 = "this tab is for linking to other websites for multiple different reasons\n" +
+"including but not limited to donations, supporting developers\n" +
+"and different efforts and projects.\n";
+
+const s5t1 = "this tab provides info about different\n" +
+"things related to this website.\n";
+
+const s6t1 = "this tab is for the various types of software\n" +
+"that this website will offer including more pages\n" +
+"to this website.\n";
+
+const s7t1 = "this page is for showing various types of\n" +
+"items/tools we will offer (in the future).\n";
+
+const s8t1 = "this page is for showing various types of\n" +
+"items/tools we will offer (in the future).\n";
+
+
+// more button texts
+
+const s1ht1 = "Disclaimer\n" +
+"at the moment i don't have a way to\n" +
+"pickup or collect donations yet nor do i have a\n" +
+"preferred method of contact yet ether.\n" +
+"----------------------------------------------------------------------------------------------------\n" +
+"more ways to help/support me.\n" +
+"non-financially:\n" + 
+"1. \n" +
+"the 1st way is to help clean up the environment and to\n" +
+"prove to everyone you are helping by posting before and after\n" +
+"photos or videos of the work you have done on different\n" +
+"social media platforms.\n" +
+"more information coming soon.\n" +
+"2. \n" +
+"3. \n" +
+"4. \n" +
+"5. \n" +
+"6. \n" +
+"financially:\n" +
+"1. \n" +
+"2. \n" +
+"3. \n" +
+"4. \n" +
+"5. \n" +
+"6. \n";
+
+
+
+const s2ht1 = "no extra info\n" +
+"yet";
+const s3ht1 = "no extra info\n" +
+"yet";
+const s4ht1 = "no extra info\n" +
+"yet";
+const s5ht1 = "no extra info\n" +
+"yet";
+
+const s6ht1 = "not all moment categories are ready yet.\n" +
+"----------------------------------------------------------------------------------------------------\n" +
+"1. more pages to this website (1 page)\n" +
+"2. tronsfamily apps (none yet)\n" +
+"3. tronsfamily tools (1 tool)\n" +
+"4. tronsfamily efforts (none yet)\n";
+
+const s7ht1 = "no extra info\n" +
+"yet";
+
+
+
+// sets the text of the text elements
+// section number text number
+document.getElementById('s1t1').innerText = s1t1;
+document.getElementById('s2t1').innerText = s2t1;
+document.getElementById('s3t1').innerText = s3t1;
+document.getElementById('s4t1').innerText = s4t1;
+document.getElementById('s5t1').innerText = s5t1;
+document.getElementById('s6t1').innerText = s6t1;
+document.getElementById('s7t1').innerText = s7t1;
+
+// section number help text number
+document.getElementById('s1ht1').innerText = s1ht1;
+document.getElementById('s2ht1').innerText = s2ht1;
+document.getElementById('s3ht1').innerText = s3ht1;
+document.getElementById('s4ht1').innerText = s4ht1;
+document.getElementById('s5ht1').innerText = s5ht1;
+document.getElementById('s6ht1').innerText = s6ht1;
+document.getElementById('s7ht1').innerText = s7ht1;
+
+
+
+
+// shows or hides the help lists when 'more' buttons are pressed
+function toggle_info_btn(item_id) {
+    var el = document.getElementById(item_id);
+    // If it's hidden or has no inline style yet, display it as block
+    if (el.style.display === 'none' || el.style.display === '') {
+        el.style.display = 'block'; 
+    } else {
+        el.style.display = 'none';
+    }
+}
+
+
+
         // Scaling Logic Interface
         const slider = document.getElementById('scaleSlider');
         const scaleLabel = document.getElementById('scaleValue');
